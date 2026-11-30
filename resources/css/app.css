@@ -1,0 +1,1696 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+/* Dark por classe no <html>, nao por prefers-color-scheme: o usuario escolhe e
+   a escolha viaja no localStorage. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-kanban-primary: #3badbc;
+    --color-kanban-primary-dark: #043345;
+    --color-kanban-primary-light: #e7f6f7;
+    --color-kanban-accent: #6fd1dd;
+    --color-kanban-surface: #ffffff;
+    --shadow-kanban-card: 0 1px 2px rgba(4, 51, 69, 0.06), 0 8px 24px -12px rgba(4, 51, 69, 0.14);
+    --shadow-kanban-card-hover: 0 4px 10px rgba(4, 51, 69, 0.08), 0 16px 32px -12px rgba(4, 51, 69, 0.2);
+    --shadow-kanban-float: 0 12px 40px -8px rgba(4, 51, 69, 0.22);
+}
+
+:root {
+    --kanban-primary: #3badbc;
+    --kanban-primary-dark: #043345;
+    --kanban-primary-light: #e7f6f7;
+    --kanban-accent: #6fd1dd;
+    --kanban-mid: #0a5a68;
+    --kanban-card-bg: #ffffff;
+    --kanban-card-shadow: 0 1px 2px rgba(4, 51, 69, 0.06), 0 8px 24px -12px rgba(4, 51, 69, 0.14);
+    /* Branco de superficie. `--color-white` NAO pode servir aqui: e o mesmo
+       token do text-white que fica sobre botao colorido, e esse tem que ser
+       branco puro. Este e o branco que pinta fundo e que o .dark espelha. */
+    --kanban-danger: #eb5a46;
+    --kanban-hairline: rgba(4, 51, 69, 0.08);
+    --kanban-card-shadow-hover: 0 4px 10px rgba(4, 51, 69, 0.08), 0 16px 32px -12px rgba(4, 51, 69, 0.2);
+    --kanban-column-bg: #f1f3f5;
+    --kanban-column-width: 300px;
+    --kanban-radius: 8px;
+    --kanban-radius-lg: 12px;
+    --kanban-radius-xl: 16px;
+    --kanban-transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    --kanban-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Tinta propia do app: navies e cins que nao existem na escala slate e por
+       isso nao invertem sozinhos. Viram variavel para o bloco .dark poder
+       espelhar. */
+    --kanban-ink: #172b4d;
+    --kanban-ink-strong: #3a4a5f;
+    --kanban-ink-mid: #44546f;
+    --kanban-ink-soft: #626f86;
+    --kanban-ink-faint: #6b778c;
+    --kanban-ink-ghost: #97a0af;
+    --kanban-tint: #caecef;
+    --kanban-tint-soft: #dff2f5;
+    --kanban-tint-wash: #eef2f7;
+    --kanban-track: #f6f7f9;
+    --kanban-scrim: rgba(2, 6, 23, 0.95);
+    --kanban-scrollbar: rgba(4, 51, 69, 0.18);
+    --kanban-scrollbar-hover: rgba(4, 51, 69, 0.32);
+    --kanban-scrim-lightbox: #020617;
+}
+
+/* =====================
+   Dark
+   =====================
+   A virada toda acontece aqui. Em vez de um `dark:` em cada classe das 23
+   views, a rampa slate e espelhada uma unica vez: as utilities do Tailwind
+   (bg-slate-100, text-slate-500, border-slate-200...) e os hex normalizados
+   para var(--color-slate-*) no resto deste arquivo leem daqui e invertem
+   juntos. Quem fica fora dessa rampa e tratado nos overrides do fim. */
+.dark {
+    /* slate espelhado: no claro a rampa cresce para o texto, aqui cresce para
+       o fundo, entao 50/100 (superficie e pagina) escurecem e 700/900
+       (texto) clareiam. */
+    --color-slate-50: #131c2e;
+    --color-slate-100: #0b1220;
+    --color-slate-200: #1e293b;
+    --color-slate-300: #334155;
+    --color-slate-400: #64748b;
+    --color-slate-500: #94a3b8;
+    --color-slate-600: #cbd5e1;
+    --color-slate-700: #e2e8f0;
+    --color-slate-800: #f1f5f9;
+    --color-slate-900: #f8fafc;
+
+    /* Tintas de badge: o par bg-*-50 / text-*-600 do claro vira o inverso,
+       keeping o mesmo peso visual. */
+    --color-red-50: #3b1418;
+    --color-red-100: #4c1a1f;
+    --color-red-300: #fca5a5;
+    --color-amber-50: #3a2a08;
+    --color-amber-100: #4a350b;
+    --color-emerald-50: #052e1b;
+    --color-emerald-100: #063a22;
+    --color-emerald-700: #6ee7b7;
+    --color-green-50: #052e16;
+    --color-violet-50: #241b47;
+    --color-violet-100: #2f2360;
+    --color-violet-600: #c4b5fd;
+    --color-pink-50: #3b0f2c;
+    --color-cyan-50: #083344;
+    --color-cyan-700: #67e8f9;
+    --color-cyan-800: #a5f3fc;
+    --color-cyan-900: #cffafe;
+    --color-sky-700: #7dd3fc;
+
+    --kanban-ink: #e8eef7;
+    --kanban-ink-strong: #c3cddd;
+    --kanban-ink-mid: #aab6c8;
+    --kanban-ink-soft: #94a3b8;
+    --kanban-ink-faint: #7d8ba0;
+    --kanban-ink-ghost: #64748b;
+    --kanban-mid: #5bc8d4;
+    --kanban-tint: #164e5c;
+    --kanban-tint-soft: #123c47;
+    --kanban-tint-wash: #16283a;
+    --kanban-track: #16203a;
+    --kanban-scrollbar: rgba(148, 163, 184, 0.22);
+    --kanban-scrollbar-hover: rgba(148, 163, 184, 0.38);
+
+    /* Escada do board. A fila era #0b1220, o MESMO hex da pagina
+       (--color-slate-100): 1.00:1, zero separacao, so a borda segurava.
+       E a saturacao despencava subindo a pilha -- 48.8 na pagina, 32.6 no
+       cartao --, entao o cartao lia como outro material, cinza e sujo.
+       Aqui a saturacao decai junto com o L e os degraus ficam lineares,
+       espelhando o que o claro faz (no claro o cartao e o mais claro, num
+       degrau sutil). */
+    --kanban-card-bg: #1a2438;
+    --kanban-column-bg: #111a2b;
+    --color-kanban-surface: #131c2e;
+    --kanban-danger: #f87171;
+    --kanban-hairline: rgba(148, 163, 184, 0.16);
+    --kanban-primary-light: #10333d;
+    --color-kanban-primary-light: #10333d;
+
+    /* Sombra quase nao existe sobre fundo escuro: a separacao passa a vir da
+       borda, entao o que era sombra vira um anel claro e discreto. */
+    --shadow-kanban-card: 0 0 0 1px rgba(148, 163, 184, 0.09);
+    --shadow-kanban-card-hover: 0 0 0 1px rgba(148, 163, 184, 0.2), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+    --shadow-kanban-float: 0 0 0 1px rgba(148, 163, 184, 0.14), 0 24px 48px -16px rgba(0, 0, 0, 0.75);
+    --kanban-card-shadow: var(--shadow-kanban-card);
+    --kanban-card-shadow-hover: var(--shadow-kanban-card-hover);
+}
+
+/* =====================
+   Dark: o que a rampa nao cobre
+   =====================
+   Fica aqui e nao espalhado pelas 23 views porque sao casos em que inverter a
+   rampa quebra a semantica da classe, e nao so a cor. */
+
+/* O hover do btn-ghost usava bg-slate-100, que a rampa do dark transforma
+   em quase preto — o botao parecia desabilitado. No escuro o hover clareia. */
+.dark .btn-ghost:hover {
+    background-color: rgba(148, 163, 184, 0.12);
+    color: var(--color-slate-800);
+}
+
+/* bg-white tem que virar superficie escura, mas --color-white NAO pode ser
+   remapeado: sao as 25 vezes que text-white aparece sobre botao colorido, e o
+   branco puro e o unico que sempre contrasta. Entao o branco de superficie e
+   resolvido por seletor.
+
+   As variantes com prefixo sao o mesmo pixels e precisam entrar na lista:
+   `focus:bg-white` no titulo do cartao e `hover:bg-white/80` ficariam brancos
+   no dark, com texto claro em cima (o --color-slate-900 ja invertido), ou seja
+   texto branco sobre fundo branco. */
+.dark .bg-white,
+.dark .hover\:bg-white\/80:hover,
+.dark .focus\:bg-white:focus {
+    background-color: var(--color-kanban-surface);
+}
+
+/* Code inline e bloco usam slate-200/slate-900 como fundo e texto. A rampa
+   invertida transformaria o bloco em um retangulo claro dentro de uma pagina
+   escura, que e o oposto do esperado. */
+.dark .markdown-body code {
+    background: #1e293b;
+    color: #cbd5e1;
+}
+.dark .markdown-body pre {
+    background: #020617;
+    color: #e2e8f0;
+}
+
+/* O hover do avatar selecionado usava #fef2f2 cru. Virou --color-red-50/100,
+   que a rampa do .dark ja espelha, entao este override saiu. */
+
+body {
+    font-family: var(--kanban-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+::selection {
+    background: rgba(59, 173, 188, 0.25);
+}
+
+/* Pointer cursor for every clickable element */
+a[href],
+button:not(:disabled),
+[role="button"]:not(:disabled),
+input[type="checkbox"],
+input[type="radio"],
+input[type="date"],
+input[type="color"],
+input[type="range"],
+select:not(:disabled),
+summary,
+label[for],
+label:has(input),
+[x-on\:click],
+[wire\:click] {
+    cursor: pointer;
+}
+button:disabled,
+select:disabled,
+input:disabled,
+a[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+/* Branch bloqueado continua sem edicao, mas com o cursor normal. */
+#cardBranch:disabled {
+    cursor: default;
+}
+
+/* Hide horizontal scrollbar while keeping vertical overflow visible */
+@layer utilities {
+    .scrollbar-hide-x {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .scrollbar-hide-x::-webkit-scrollbar {
+        height: 0;
+        display: none;
+    }
+}
+
+/* Page scrollbar — identical on Chromium and Firefox, reaching the bottom edge */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--kanban-scrollbar) var(--kanban-track);
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--kanban-track);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--kanban-scrollbar);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--kanban-scrollbar-hover);
+}
+
+/* Subtle scrollbar for modal scroll areas */
+.modal-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.modal-scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* =====================
+   Components
+   ===================== */
+@layer components {
+    /* Usada por todos os modais e pela lightbox. A classe existe para o
+       escurecimento ficar em um lugar so: 11 modais repetiam
+       absolute inset-0 bg-slate-900/50 hardcoded em 6 views, e a lightbox
+       ja usava /80. Qualquer ajuste eram 12 buscas e um lugar que podia
+       ficar para tras.
+
+       O scrim NAO usa slate-900 de propósito: com o tema dark a rampa slate
+       e espelhada, e slate-900 passa a ser quase branco — o backdrop viraria
+       um pano claro sobre a pagina. Ele tem que ser escuro nos dois temas. */
+    .modal-backdrop {
+        @apply absolute inset-0;
+        background: var(--kanban-scrim);
+    }
+    .lightbox-backdrop {
+        @apply absolute inset-0;
+        background: var(--kanban-scrim-lightbox);
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold leading-5 transition-all duration-150 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-primary {
+        @apply bg-kanban-primary text-white shadow-sm shadow-kanban-primary/30 hover:bg-kanban-primary-dark hover:shadow-md hover:shadow-kanban-primary-dark/20;
+    }
+    .btn-outline {
+        @apply border border-slate-300 bg-kanban-surface text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50;
+    }
+    .dark [class*="bg-slate-100/60"] .btn-outline {
+        background-color: transparent;
+    }
+    .btn-ghost {
+        @apply text-slate-500 hover:bg-slate-100 hover:text-slate-800;
+    }
+    .btn-danger-ghost {
+        @apply text-red-500 hover:bg-red-50;
+    }
+    .btn-danger {
+        @apply bg-red-500 text-white shadow-sm shadow-red-500/30 hover:bg-red-600;
+    }
+    .btn-sm {
+        @apply rounded-lg px-2.5 py-1.5 text-xs;
+    }
+    .btn-lg {
+        @apply rounded-xl px-5 py-2.5;
+    }
+
+    .input {
+        @apply w-full rounded-xl border border-slate-300 bg-kanban-surface px-3 py-2 text-sm text-slate-900 shadow-sm transition outline-none placeholder:text-slate-400 focus:border-kanban-primary focus:ring-4 focus:ring-kanban-primary/15;
+    }
+    .input-error {
+        @apply border-red-400 focus:border-red-400 focus:ring-red-200/60;
+    }
+    .label {
+        @apply mb-1.5 block uppercase;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--color-slate-500);
+    }
+    .card {
+        @apply rounded-2xl border border-slate-200/80 bg-kanban-surface shadow-kanban-card;
+    }
+
+    .nav-link {
+        @apply relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white;
+    }
+    .nav-link-active {
+        @apply bg-kanban-surface/15 text-white shadow-sm;
+    }
+    .icon-chip {
+        @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-kanban-primary-light text-kanban-primary;
+    }
+}
+
+/* Stretched link helper (dashboard board tiles) */
+.stretched-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* =====================
+   Navbar
+   ===================== */
+.navbar-brand-line {
+    height: 3px;
+    background: linear-gradient(90deg, var(--kanban-primary), var(--kanban-accent) 55%, transparent);
+}
+
+/* =====================
+   Kanban Board
+   ===================== */
+.kanban-board {
+    /* A coluna cresce ate o padding inferior do board, senao sobra essa
+       faixa vazia embaixo de uma coluna cheia. */
+    --kanban-board-bottom: 28px;
+    display: flex;
+    flex: 1 1 0%;
+    min-height: 0;
+    gap: 12px;
+    align-items: flex-start;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 clamp(16px, 3vw, 24px) var(--kanban-board-bottom);
+    scroll-behavior: smooth;
+    cursor: grab;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.kanban-board::-webkit-scrollbar {
+    height: 0;
+    display: none;
+}
+.kanban-board:active {
+    cursor: grabbing;
+}
+body.board-page {
+    height: 100dvh;
+    overflow: hidden;
+}
+body.scroll-dragging {
+    cursor: grabbing !important;
+    user-select: none;
+    -webkit-user-select: none;
+}
+body.card-dragging {
+    cursor: grabbing !important;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+[x-show="open"] {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.kanban-column {
+    width: var(--kanban-column-width);
+    min-width: var(--kanban-column-width);
+    background-color: var(--kanban-column-bg);
+    border: 1px solid var(--kanban-hairline);
+    border-radius: var(--kanban-radius-xl);
+    padding: 4px 2px;
+    min-height: 0;
+    max-height: calc(100% + var(--kanban-board-bottom));
+    display: flex;
+    flex-direction: column;
+    transition: background var(--kanban-transition);
+}
+.kanban-column:has(.kanban-column-cards:not(:empty)) {
+    min-height: 120px;
+}
+
+.kanban-column-add {
+    background-color: color-mix(in srgb, var(--kanban-hairline) 62%, transparent);
+    border: 1px dashed var(--kanban-hairline);
+    border-radius: var(--kanban-radius-xl);
+    min-width: var(--kanban-column-width);
+    width: var(--kanban-column-width);
+    padding: 8px;
+}
+
+.kanban-column-header {
+    padding: 8px 10px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--kanban-ink-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+/* Registered custom property so the thumb color transitions smoothly */
+@property --kanban-scrollbar-thumb {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+
+.kanban-column-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* Padding deslocado da coluna para dentro da area de rolagem: o total
+       por lado continua 12px, entao nenhum cartao muda de lugar, mas aqui
+       sobra espaco para a sombra de hover nao ser cortada nas bordas. */
+    padding: 8px 10px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 0%;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kanban-scrollbar-thumb) transparent;
+    --kanban-scrollbar-thumb: transparent;
+    transition: --kanban-scrollbar-thumb 0.22s ease, color 0.22s ease;
+}
+.kanban-column-cards:hover {
+    --kanban-scrollbar-thumb: rgba(4, 51, 69, 0.2);
+}
+.kanban-column-cards::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.kanban-column-cards::-webkit-scrollbar-track {
+    background: transparent;
+}
+.kanban-column-cards::-webkit-scrollbar-thumb {
+    background: var(--kanban-scrollbar-thumb);
+    border-radius: 10px;
+}
+.kanban-column-cards::-webkit-scrollbar-thumb:hover {
+    --kanban-scrollbar-thumb: rgba(4, 51, 69, 0.32);
+}
+
+.kanban-card {
+    position: relative;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background-color: var(--kanban-card-bg);
+    border: 1px solid var(--kanban-hairline);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 2px var(--kanban-hairline);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: box-shadow var(--kanban-transition), transform var(--kanban-transition), border-color var(--kanban-transition);
+}
+.kanban-card img {
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+.kanban-card:hover, .kanban-card:focus {
+    color: inherit;
+    text-decoration: none;
+}
+/* O transform do hover cria stacking context, o que prende o popover de
+   pessoas dentro do card e deixa o card seguinte, pintado depois no DOM,
+   por cima dele. Sem este z-index o popover abre "atras" do card de baixo. */
+.kanban-card:hover {
+    z-index: 30;
+    transform: translateY(-1px);
+    box-shadow: var(--kanban-card-shadow-hover);
+}
+.kanban-card:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 173, 188, 0.3), var(--kanban-card-shadow-hover);
+    border-color: var(--kanban-primary);
+}
+.kanban-card:active {
+    transform: scale(0.99);
+    cursor: grabbing;
+}
+
+.kanban-card.drag-fab {
+    margin: 0;
+    border: 1px solid rgba(59, 173, 188, 0.45);
+    border-radius: 12px;
+    box-shadow:
+        0 24px 38px -12px rgba(4, 51, 69, 0.4),
+        0 10px 18px rgba(4, 51, 69, 0.16);
+    opacity: 0.96;
+    cursor: grabbing;
+    will-change: transform;
+    transform-origin: top left;
+    transition: transform 0.08s ease-out;
+}
+
+.kanban-drag-leave {
+    flex-shrink: 0;
+    margin: 0;
+    border-radius: 12px;
+    transition: height 0.18s ease, opacity 0.18s ease;
+}
+
+.kanban-drop-placeholder {
+    flex-shrink: 0;
+    height: 0;
+    opacity: 0;
+    border-radius: 12px;
+    border: 2px dashed var(--kanban-primary);
+    background: rgba(59, 173, 188, 0.08);
+    transition: height 0.18s ease, opacity 0.18s ease;
+}
+
+.kanban-card.is-version {
+    border-left: 4px solid var(--kanban-primary);
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--kanban-primary) 8%, var(--kanban-card-bg)) 0%,
+        var(--kanban-card-bg) 60%
+    );
+}
+
+.dark .kanban-card.is-version {
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--kanban-primary) 16%, var(--kanban-card-bg)) 0%,
+        var(--kanban-card-bg) 65%
+    );
+}
+
+/* Mantem o fundo solido da coluna: o highlight do drop fica so na borda/
+   anel, sem trocar --kanban-column-bg por um tint translucido. */
+.kanban-column-droptarget {
+    border-color: rgba(59, 173, 188, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(59, 173, 188, 0.18);
+}
+
+.kanban-dropzone {
+    background-color: rgba(59, 173, 188, 0.08);
+    border: 2px dashed var(--kanban-primary) !important;
+}
+
+/* Date pills */
+.date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 9999px;
+    padding: 2px 9px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background: var(--color-slate-100);
+    color: var(--kanban-ink-soft);
+}
+/* A pill de prazo so muda de cor quando esta atrasada -- fora isso ela usa o
+   mesmo visual da pill de inicio (a classe .date-pill). */
+.date-pill-late {
+    color: var(--kanban-danger);
+}
+.date-pill-empty {
+    background: transparent;
+    color: var(--color-slate-400);
+    border: 1px dashed var(--color-slate-300);
+}
+
+/* =====================
+   Tags
+   ===================== */
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    color: color-mix(in srgb, var(--tag-color) 90%, var(--color-slate-900));
+    background: color-mix(in srgb, var(--tag-color) 22%, var(--color-kanban-surface));
+    border: 1px solid color-mix(in srgb, var(--tag-color) 60%, var(--color-kanban-surface));
+    white-space: nowrap;
+}
+.tag-chip-sm {
+    height: auto;
+    padding: 1px 7px;
+    font-size: 0.68rem;
+}
+.card-pill-type {
+    background: color-mix(in srgb, var(--tag-color) 28%, var(--color-kanban-surface));
+    border-color: color-mix(in srgb, var(--tag-color) 70%, var(--color-kanban-surface));
+    color: color-mix(in srgb, var(--tag-color) 92%, var(--color-slate-900));
+}
+.card-pill-system {
+    background: var(--color-kanban-surface);
+    border-color: color-mix(in srgb, var(--tag-color) 75%, var(--color-kanban-surface));
+    color: color-mix(in srgb, var(--tag-color) 80%, var(--color-slate-900));
+}
+.card-pill-tag {
+    background: color-mix(in srgb, var(--tag-color) 10%, var(--color-kanban-surface));
+    border-color: color-mix(in srgb, var(--tag-color) 35%, var(--color-kanban-surface));
+    color: color-mix(in srgb, var(--tag-color) 62%, var(--color-slate-600));
+}
+
+/* =====================
+   Modo compacto (so o quadro)
+   ===================== */
+html.compact-cards .kanban-board .card-pill-label,
+html.compact-cards .kanban-board .card-pill-system-emoji {
+    display: none;
+}
+html.compact-cards .kanban-board .kanban-card :is(.priority-chip, .tag-chip) {
+    width: 24px;
+    padding: 0;
+    justify-content: center;
+    overflow: hidden;
+}
+html.compact-cards .kanban-board .kanban-card :is(.priority-chip, .tag-chip) > span {
+    font-size: 0.875rem;
+    line-height: 1;
+}
+html.compact-cards .kanban-board .kanban-card .card-pill-system img {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+html.compact-cards .kanban-board .kanban-card .card-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tag-option {
+    --tag-color: var(--color-slate-200);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 9999px;
+    padding: 5px 12px 5px 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-slate-600);
+    background: var(--color-slate-50);
+    border: 1.5px solid var(--color-slate-200);
+    cursor: pointer;
+    transition: border-color var(--kanban-transition), background var(--kanban-transition), box-shadow var(--kanban-transition);
+    white-space: nowrap;
+}
+.tag-option:hover {
+    background: var(--color-slate-100);
+}
+.tag-option:has(input:checked) {
+    color: color-mix(in srgb, var(--tag-color) 75%, var(--color-slate-900));
+    background: color-mix(in srgb, var(--tag-color) 16%, var(--color-kanban-surface));
+    border-color: var(--tag-color);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tag-color) 40%, transparent) inset;
+}
+.tag-chip-remove {
+    cursor: pointer;
+    transition: border-color var(--kanban-transition), background var(--kanban-transition), transform var(--kanban-transition);
+}
+.tag-chip-remove:hover {
+    border-color: var(--color-red-300);
+    background: color-mix(in srgb, var(--tag-color) 12%, var(--color-red-50));
+    transform: translateY(-1px);
+}
+.tag-option-emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    background: var(--color-kanban-surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.priority-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: var(--priority-color, #ef4444);
+    white-space: nowrap;
+}
+.priority-chip-sm {
+    height: auto;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+}
+.priority-chip-remove {
+    cursor: pointer;
+    transition: opacity var(--kanban-transition), transform var(--kanban-transition);
+}
+.priority-chip-remove:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+.pick-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 9999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-slate-600);
+    background: var(--color-slate-50);
+    border: 1.5px solid var(--color-slate-200);
+    cursor: pointer;
+    transition: border-color var(--kanban-transition), background var(--kanban-transition), box-shadow var(--kanban-transition);
+    white-space: nowrap;
+}
+.pick-option:hover {
+    background: var(--color-slate-100);
+}
+.pick-option:has(input:checked),
+.pick-option-active {
+    color: color-mix(in srgb, var(--pick-color) 80%, var(--color-slate-900));
+    background: color-mix(in srgb, var(--pick-color) 12%, var(--color-kanban-surface));
+    border-color: var(--pick-color);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--pick-color) 40%, transparent) inset;
+}
+.pick-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.card-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 9999px;
+    padding: 2px 9px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-slate-600);
+    background: var(--color-slate-100);
+    border: 1px solid var(--color-slate-200);
+    white-space: nowrap;
+}
+.card-meta-pill-done {
+    color: color-mix(in srgb, var(--kanban-primary) 75%, var(--color-slate-900));
+    background: color-mix(in srgb, var(--kanban-primary) 14%, var(--color-kanban-surface));
+    border-color: color-mix(in srgb, var(--kanban-primary) 32%, var(--color-kanban-surface));
+}
+.card-done {
+    background-image: linear-gradient(to right, #22c55e 0 3px, transparent 3px);
+    background-repeat: no-repeat;
+}
+
+.reaction-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border-radius: 9999px;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    /* O chip usava slate-100, que no dark e a MESMA cor do balao de
+       comentario (slate-100/70) — o contador ficava sem pilula nenhuma.
+       Mistura sobre a superficie, como os outros chips da pagina: no claro
+       da cinza em cima do branco, no dark da cinza em cima do escuro. */
+    background: color-mix(in srgb, var(--color-slate-500) 14%, var(--color-kanban-surface));
+    border: 1px solid color-mix(in srgb, var(--color-slate-500) 28%, var(--color-kanban-surface));
+    color: var(--color-slate-700);
+    transition: background var(--kanban-transition), border-color var(--kanban-transition);
+}
+.reaction-chip:hover {
+    background: color-mix(in srgb, var(--color-slate-500) 24%, var(--color-kanban-surface));
+}
+.reaction-chip-active {
+    background: color-mix(in srgb, var(--kanban-primary) 14%, var(--color-kanban-surface));
+    border-color: color-mix(in srgb, var(--kanban-primary) 45%, var(--color-kanban-surface));
+}
+
+.reaction-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    width: 22px;
+    border-radius: 9999px;
+    color: var(--color-slate-400);
+    transition: background var(--kanban-transition), color var(--kanban-transition);
+}
+.reaction-add:hover {
+    background: var(--color-slate-100);
+    color: var(--color-slate-600);
+}
+
+.reaction-pick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    width: 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: background var(--kanban-transition), transform var(--kanban-transition);
+}
+.reaction-pick:hover {
+    background: var(--color-slate-100);
+    transform: scale(1.15);
+}
+
+.avatar-pick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 9999px;
+    /* Sem borda no estado normal: no dropdown todo mundo aparece com anel e
+       parece selecionado. O anel so entra quando o item esta marcado. */
+    border: 2px solid transparent;
+    background: var(--color-kanban-surface);
+    cursor: pointer;
+    transition: border-color var(--kanban-transition), background var(--kanban-transition), color var(--kanban-transition), box-shadow var(--kanban-transition), transform var(--kanban-transition);
+}
+.avatar-pick:hover {
+    border-color: var(--kanban-primary);
+    color: var(--kanban-primary);
+    background: var(--kanban-primary-light);
+}
+.avatar-pick:has(input:checked),
+.avatar-pick-selected {
+    border-style: solid;
+    border-color: var(--kanban-primary);
+    box-shadow: 0 0 0 2px var(--kanban-primary-light), 0 0 0 3px rgba(59, 173, 188, 0.4) inset;
+}
+.avatar-pick-neutral:hover {
+    border-color: var(--color-slate-300);
+    color: var(--color-slate-500);
+    background: var(--color-slate-100);
+}
+.avatar-pick-neutral:has(input:checked),
+.avatar-pick.avatar-pick-neutral.avatar-pick-selected {
+    border-style: solid;
+    border-color: var(--color-slate-300);
+    box-shadow: 0 0 0 2px var(--color-slate-100), 0 0 0 3px rgba(100, 116, 139, 0.4) inset;
+}
+.avatar-pick:has(input:focus-visible) {
+    outline: 2px solid rgba(59, 173, 188, 0.45);
+    outline-offset: 1px;
+}
+.avatar-pick.avatar-pick-selected:hover {
+    border-color: var(--color-red-300);
+    background: var(--color-red-50);
+    box-shadow: 0 0 0 2px var(--color-red-100), 0 0 0 3px rgba(239, 68, 68, 0.4) inset;
+}
+.avatar-pick-add {
+    border: 1.5px dashed var(--color-slate-300);
+    color: var(--color-slate-500);
+}
+.avatar-pick-add:hover {
+    color: var(--kanban-primary);
+    transform: translateY(-1px);
+}
+.avatar-pick-add-active,
+.avatar-pick-add:hover {
+    border-style: solid;
+    border-color: var(--kanban-primary);
+    background: var(--kanban-primary-light);
+    color: var(--kanban-primary);
+}
+.avatar-pick-add:focus-visible {
+    outline: 2px solid rgba(59, 173, 188, 0.45);
+    outline-offset: 1px;
+}
+/* Dropdown de Desenvolvimento/Conferencia: avatar de 36px, igual ao do card. */
+.avatar-pick-people {
+    width: 40px;
+    height: 40px;
+}
+.avatar-pick-people .avatar-circle {
+    width: 36px !important;
+    height: 36px !important;
+}
+.pick-add-pill {
+    width: auto;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.pick-add-pill i {
+    width: 14px;
+    height: 14px;
+}
+
+.assign-popover {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 212px;
+    max-width: 264px;
+    border: 1px solid var(--color-slate-200);
+    border-radius: var(--kanban-radius-lg);
+    background: var(--color-kanban-surface);
+    box-shadow: var(--kanban-card-shadow);
+}
+.assign-popover-end {
+    left: auto;
+    right: 0;
+}
+/* Ultimo cartao da lista: abre pra cima pra nao ser cortado pelo scroll da coluna. */
+.assign-popover-up {
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+@keyframes comment-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.comment-enter {
+    animation: comment-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lightbox-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.lightbox-media {
+    animation: lightbox-in 0.28s ease-out;
+}
+
+/* =====================
+   Custom Select
+   ===================== */
+.select-menu {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--color-slate-200);
+    border-radius: var(--kanban-radius-lg);
+    background: var(--color-kanban-surface);
+    padding: 4px;
+    box-shadow: var(--kanban-card-shadow);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 23, 42, 0.18) transparent;
+}
+.select-menu::-webkit-scrollbar {
+    width: 8px;
+}
+.select-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+.select-menu::-webkit-scrollbar-thumb {
+    background-color: rgba(15, 23, 42, 0.18);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+}
+.select-option {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--color-slate-700);
+    text-align: left;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+.select-option:hover,
+.select-option[data-active='true'] {
+    background-color: var(--color-slate-100);
+    color: var(--color-slate-900);
+}
+.select-option[data-selected='true'] {
+    background-color: rgba(14, 116, 144, 0.08);
+    color: var(--color-cyan-700);
+}
+.select-option[data-selected='true'] i {
+    color: var(--color-cyan-700);
+}
+.select-option:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(59, 173, 188, 0.5);
+}
+.select-empty {
+    padding: 10px 12px;
+    font-size: 0.8125rem;
+    color: var(--color-slate-400);
+}
+.select-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+}
+.select-menu-grid .select-option {
+    justify-content: center;
+    padding: 7px 4px;
+}
+
+/* =====================
+   Board Tiles (Dashboard)
+   ===================== */
+.board-tile {
+    position: relative;
+    border: 1px solid var(--kanban-hairline);
+    border-radius: var(--kanban-radius-xl);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--color-kanban-surface);
+    transition: transform var(--kanban-transition), box-shadow var(--kanban-transition), border-color var(--kanban-transition);
+}
+.board-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 173, 188, 0.35);
+    box-shadow: var(--kanban-card-shadow-hover) !important;
+}
+.board-tile::before {
+    content: '';
+    display: block;
+    height: 5px;
+    background: var(--kanban-primary);
+}
+/* Ghost "add board" tile */
+.board-tile-ghost {
+    border: 2px dashed var(--kanban-hairline);
+    border-radius: var(--kanban-radius-xl);
+    background: transparent;
+    transition: border-color var(--kanban-transition), background var(--kanban-transition), transform var(--kanban-transition);
+}
+.board-tile-ghost:hover {
+    border-color: var(--kanban-primary);
+    background: rgba(59, 173, 188, 0.05);
+    transform: translateY(-4px);
+}
+
+/* =====================
+   Avatars
+   ===================== */
+.kanban-tool-btn {
+    @apply inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-kanban-primary;
+}
+
+.cropper-area {
+    width: 100%;
+    height: 100%;
+}
+
+.cropper-selection-round {
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 9999px rgba(15, 23, 42, 0.55);
+}
+
+/* O !important trava o avatar em 34px, independente do size pedido no
+   <x-avatar>. Sem ele o width/height fixo daqui ja ganharia do h-6 w-6 do
+   Tailwind (que vive em @layer) e daria o mesmo resultado, so que de um
+   jeito que parece acidental. Manter o !important deixa o 34px explicito:
+   enquanto o card usa avatares de 34px, e o grid do popover depende desse
+   tamanho para as colunas saírem certainas. */
+.avatar-circle {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.avatar-kanban {
+    background: linear-gradient(135deg, var(--kanban-primary), var(--kanban-accent));
+}
+.avatar-gray {
+    background: linear-gradient(135deg, var(--kanban-ink-faint), var(--kanban-ink-ghost));
+}
+.avatar-dark {
+    background: linear-gradient(135deg, var(--kanban-ink), var(--kanban-ink-mid));
+}
+.avatar-count {
+    background: var(--kanban-tint-wash);
+    color: var(--color-slate-500);
+    text-shadow: none;
+    font-size: 0.62rem;
+}
+.avatar-count:hover {
+    background: var(--color-slate-200);
+    color: var(--color-slate-700);
+}
+
+/* =====================
+   Switch (permissions)
+   ===================== */
+.kanban-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+.kanban-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.kanban-switch .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: var(--color-slate-300);
+    transition: background-color 0.2s;
+}
+.kanban-switch .slider::before {
+    content: '';
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    top: 3px;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+.kanban-switch input:checked + .slider {
+    background-color: var(--kanban-primary);
+}
+.kanban-switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+.kanban-switch input:focus-visible + .slider {
+    box-shadow: 0 0 0 3px rgba(59, 173, 188, 0.3);
+}
+
+/* =====================
+   Toasts
+   ===================== */
+.kanban-toast {
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    min-width: 280px;
+    max-width: 360px;
+    box-shadow: 0 12px 32px -8px rgba(4, 51, 69, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+/* =====================
+   Empty States
+   ===================== */
+.empty-state {
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+}
+/* .empty-icon sem depender do wrapper .empty-state: tags, sistemas, tipos,
+   prioridades, membros e permissoes usam so o icone, e sem esta regra ele
+   ficava em bloco, escuro e colado a esquerda. */
+.empty-icon {
+    display: inline-flex;
+    height: 64px;
+    width: 64px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: var(--kanban-primary-light);
+    color: var(--kanban-primary);
+    margin-bottom: 1rem;
+}
+.empty-state p {
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =====================
+   Misc Helpers
+   ===================== */
+/* Fora de @layer, estas regras venciam as utilities do Tailwind e faziam
+   text-slate-200 / hover:text-white no header do board nao surtirem efeito. */
+@layer components {
+    .back-link {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--kanban-ink-soft);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: var(--kanban-radius-lg);
+        transition: background var(--kanban-transition), color var(--kanban-transition);
+    }
+    .back-link:hover {
+        background: rgba(59, 173, 188, 0.1);
+        /* --kanban-primary-dark (#043345) e quase preto e nao e espelhado no
+           .dark: a seta sumia no tema escuro. O primary funciona nos dois. */
+        color: var(--kanban-primary);
+    }
+}
+
+/* Auth card animation */
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.auth-card {
+    animation: fadeSlideUp 0.35s ease-out;
+}
+
+/* Generic appear/disappear animations for Livewire-rendered elements */
+@keyframes kanban-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes kanban-pop-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.anim-fade-in {
+    animation: kanban-fade-in 0.18s ease-out;
+}
+.anim-pop-in {
+    animation: kanban-pop-in 0.2s ease-out;
+}
+
+/* Inline validation errors fade in when they appear */
+p.text-red-500 {
+    animation: kanban-fade-in 0.15s ease-out;
+}
+
+/* Password visibility toggle */
+.kanban-password-toggle .lucide-eye-off { display: none; }
+.kanban-password-toggle.password-visible .lucide-eye { display: none; }
+.kanban-password-toggle.password-visible .lucide-eye-off { display: inline-flex; }
+
+/* =====================
+   Card Modal
+   ===================== */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 20px;
+    margin-bottom: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-slate-500);
+}
+.section-header i {
+    color: var(--kanban-primary);
+}
+
+.clear-field-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    width: 22px;
+    border-radius: 9999px;
+    color: var(--color-slate-400);
+    transition: background var(--kanban-transition), color var(--kanban-transition);
+}
+.clear-field-btn:hover {
+    background: var(--color-slate-100);
+    color: var(--color-slate-600);
+}
+
+.tag-option:has(input:focus-visible) {
+    outline: 2px solid rgba(59, 173, 188, 0.45);
+    outline-offset: 1px;
+}
+
+/* Tick do picker de tarefas da versao. Desenhado em CSS para o clique nao
+   adicionar/remover nos do DOM: isso acordaria o MutationObserver de
+   refreshIcons() e o tick so apareceria no frame seguinte. */
+.version-task-tick::after {
+    content: '';
+    width: 42%;
+    height: 72%;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-6%, -12%);
+    opacity: 0;
+    transition: opacity var(--kanban-transition);
+}
+
+.version-task-tick.border-kanban-primary::after {
+    opacity: 1;
+}
+
+/* =====================
+   Board Wallpaper
+   ===================== */
+.board-wallpaper {
+    border-radius: var(--kanban-radius-xl);
+    transition: background var(--kanban-transition);
+}
+
+.board-wallpaper-swatch {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--kanban-radius-lg);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform var(--kanban-transition), border-color var(--kanban-transition), box-shadow var(--kanban-transition);
+}
+.board-wallpaper-swatch:hover {
+    transform: translateY(-2px);
+    border-color: rgba(59, 173, 188, 0.6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.board-wallpaper-swatch.is-selected {
+    border-color: var(--kanban-primary);
+    box-shadow: 0 0 0 2px rgba(59, 173, 188, 0.35);
+}
+
+.wp-none {
+    background:
+        linear-gradient(135deg, var(--color-slate-50) 25%, var(--color-slate-200) 25%, var(--color-slate-200) 50%, var(--color-slate-50) 50%, var(--color-slate-50) 75%, var(--color-slate-200) 75%);
+    background-size: 24px 24px;
+}
+.wp-ocean {
+    background:
+        radial-gradient(ellipse at 80% 15%, rgba(125, 211, 252, 0.3), transparent 45%),
+        radial-gradient(ellipse at 20% 85%, rgba(14, 116, 144, 0.35), transparent 50%),
+        linear-gradient(160deg, #082f49 0%, #0c5f7a 45%, #0891b2 100%);
+}
+.wp-sunset {
+    background:
+        radial-gradient(ellipse at 80% 85%, rgba(251, 146, 60, 0.5), transparent 45%),
+        radial-gradient(ellipse at 20% 20%, rgba(168, 85, 247, 0.35), transparent 50%),
+        linear-gradient(160deg, #2d1b4e 0%, #7c2d5e 45%, #d4543a 100%);
+}
+.wp-forest {
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(134, 239, 172, 0.18), transparent 45%),
+        radial-gradient(ellipse at 70% 80%, rgba(22, 163, 74, 0.22), transparent 50%),
+        linear-gradient(160deg, #071a10 0%, #0f3d24 45%, #1b6b3a 100%);
+}
+.wp-midnight {
+    background:
+        radial-gradient(ellipse at 25% 25%, rgba(99, 102, 241, 0.25), transparent 40%),
+        radial-gradient(ellipse at 75% 75%, rgba(139, 92, 246, 0.18), transparent 45%),
+        linear-gradient(160deg, #0b0f1a 0%, #161b2e 50%, #1e1a35 100%);
+}
+.wp-lavender {
+    background:
+        radial-gradient(ellipse at 25% 20%, rgba(216, 180, 254, 0.06), transparent 45%),
+        radial-gradient(ellipse at 75% 80%, rgba(147, 51, 234, 0.08), transparent 50%),
+        linear-gradient(160deg, #ede3f8 0%, #d9c6ef 50%, #c9b0e4 100%);
+}
+.wp-candy {
+    background:
+        radial-gradient(ellipse at 70% 25%, rgba(254, 205, 211, 0.08), transparent 45%),
+        radial-gradient(ellipse at 25% 75%, rgba(251, 113, 133, 0.1), transparent 50%),
+        linear-gradient(160deg, #fceef1 0%, #f5ced7 50%, #ebb5c2 100%);
+}
+.wp-mint {
+    background:
+        radial-gradient(ellipse at 30% 25%, rgba(153, 246, 228, 0.06), transparent 45%),
+        radial-gradient(ellipse at 75% 75%, rgba(20, 184, 166, 0.08), transparent 50%),
+        linear-gradient(160deg, #e9f7f3 0%, #cfeade 50%, #b6dace 100%);
+}
+.wp-gold {
+    background:
+        radial-gradient(ellipse at 75% 20%, rgba(253, 230, 138, 0.06), transparent 45%),
+        radial-gradient(ellipse at 25% 80%, rgba(245, 158, 11, 0.1), transparent 50%),
+        linear-gradient(160deg, #faf4e3 0%, #efe0b8 50%, #e2cb91 100%);
+}
+
+.mention {
+    display: inline;
+    border-radius: 9999px;
+    padding: 0.08em 0.5em;
+    background: linear-gradient(135deg, var(--kanban-tint-soft) 0%, var(--kanban-tint) 100%);
+    color: var(--kanban-ink);
+    font-weight: 600;
+    font-size: 0.92em;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgba(59, 173, 188, 0.3);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.mention:hover {
+    background: linear-gradient(135deg, #3badbc 0%, #2fa3b3 100%);
+    box-shadow: inset 0 0 0 1px rgba(4, 51, 69, 0.35);
+    color: #fff;
+}
+.markdown-body {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    /* O componente precisa do proprio texto. h1-h6, blockquote, a e code
+       tem cor explicita, mas o <p> nao tinha nenhuma e herdava do <body>,
+       que nao define cor -- caia no preto padrao do browser. */
+    color: var(--color-slate-700);
+}
+
+.markdown-body > :first-child {
+    margin-top: 0;
+}
+
+.markdown-body > :last-child {
+    margin-bottom: 0;
+}
+
+.markdown-body p {
+    margin: 0.25em 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    margin: 0.6em 0 0.3em;
+    color: var(--color-slate-900);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.markdown-body h1 {
+    font-size: 1.4em;
+}
+
+.markdown-body h2 {
+    font-size: 1.25em;
+}
+
+.markdown-body h3 {
+    font-size: 1.1em;
+}
+
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    font-size: 1em;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+    margin: 0.3em 0;
+    padding-left: 1.4em;
+    list-style: revert;
+}
+
+.markdown-body li {
+    margin: 0.1em 0;
+}
+
+.markdown-body blockquote {
+    margin: 0.4em 0;
+    padding: 0.1em 0 0.1em 0.75em;
+    border-left: 3px solid var(--kanban-tint);
+    color: var(--color-slate-600);
+}
+
+.markdown-body a {
+    color: var(--kanban-mid);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.markdown-body a:hover {
+    color: #3badbc;
+}
+
+.markdown-body code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.35em;
+    background: var(--color-slate-200);
+    color: var(--color-slate-900);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    font-weight: 400;
+}
+
+/* O @tailwindcss/typography decora <code> inline com crase via ::before/::after
+   e deixa em negrito. O chip acima ja faz esse papel, entao a decoracao sobra. */
+.markdown-body code::before,
+.markdown-body code::after {
+    content: none;
+}
+
+.markdown-body pre {
+    margin: 0.5em 0;
+    padding: 0.6em 0.8em;
+    border-radius: 0.5em;
+    background: var(--color-slate-900);
+    color: var(--color-slate-200);
+    overflow-x: auto;
+    font-size: 0.88em;
+    line-height: 1.5;
+}
+
+/* O chip claro de code inline acima nao serve dentro do bloco escuro. */
+.markdown-body pre code {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-size: 1em;
+}
+
+/* Preview do popover de formatacao: mostra a sintaxe a esquerda e o
+   resultado renderizado a direita, na mesma linha. */
+.md-help-preview {
+    min-width: 0;
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--color-slate-700);
+}
+/* Os blocos encolhem ate o proprio texto e sao empurrados para a direita, senao
+   a barra da citacao e os marcadores ficam presos na borda esquerda da coluna,
+   longe do exemplo que eles pertencem. */
+.md-help-preview p,
+.md-help-preview ul,
+.md-help-preview ol,
+.md-help-preview pre,
+.md-help-preview blockquote,
+.md-help-preview h1,
+.md-help-preview h2,
+.md-help-preview h3,
+.md-help-preview h4,
+.md-help-preview h5,
+.md-help-preview h6 {
+    width: fit-content;
+    margin: 0 0 0 auto;
+}
+.md-help-preview pre {
+    padding: 0.35em 0.5em;
+    font-size: 0.62rem;
+}
+.md-help-preview ul,
+.md-help-preview ol {
+    padding-left: 1.1em;
+    list-style: revert;
+}
+.md-help-preview blockquote {
+    padding: 0 0 0 0.5em;
+    border-left: 2px solid var(--kanban-tint);
+    font-style: italic;
+}
+.md-help-preview h1 {
+    font-size: 1.05rem;
+}
+.md-help-preview h2 {
+    font-size: 0.95rem;
+}
+.md-help-preview h3 {
+    font-size: 0.85rem;
+}
+
+
+.mention-hover {
+    position: relative;
+    cursor: default;
+}
+
+.mention-tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 100ms ease;
+    z-index: 70;
+}
+
+.mention-tooltip.show {
+    opacity: 1;
+}
+
+.mention-tooltip > span {
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    border-radius: 9999px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+.mention-tooltip > span .size-6 {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.dark .mention-tooltip > span {
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}

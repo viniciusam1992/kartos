@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1354" height="320" viewBox="0 0 1354 320" role="img" aria-label="Kartos">
+  <title>Kartos</title>
+  <defs>
+    <rect id="card" x="0" y="0" width="230" height="180" rx="38" ry="38"/>
+    <clipPath id="card-clip"><use href="#card"/></clipPath>
+  </defs>
+  <g transform="matrix(1 -0.15 0 1 24 49)">
+    <g fill="#009FB5">
+      <use href="#card"/>
+      <use href="#card" transform="translate(92 88)"/>
+    </g>
+    <g clip-path="url(#card-clip)" fill="#FFFFFF">
+      <use href="#card" transform="translate(92 88)"/>
+    </g>
+  </g>
+  <g transform="translate(398 61)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd">
+    <!-- Custom rounded wordmark; optically balanced glyphs -->
+    <path d="M12 0 H22 Q34 0 34 12 V109 L89 54 Q96 47 106 47 H120 Q136 47 126 59 L77 108 L136 180 Q147 194 130 194 H115 Q104 194 97 186 L54 134 L34 154 V182 Q34 194 22 194 H12 Q0 194 0 182 V12 Q0 0 12 0 Z"/>
+    <path transform="translate(165 0)" d="M110 61 V59 Q110 47 122 47 H132 Q144 47 144 59 V182 Q144 194 132 194 H122 Q110 194 110 182 V181 C98 191 82 196 65 196 C26 196 0 165 0 121 C0 77 26 45 65 45 C83 45 98 50 110 61 Z M34 121 C34 148 49 165 72 165 C95 165 111 147 111 121 C111 95 95 76 72 76 C49 76 34 94 34 121 Z"/>
+    <path transform="translate(334 0)" d="M0 182 V114 C0 72 27 47 68 47 H91 Q103 47 103 59 V66 Q103 78 91 78 H73 C49 78 34 94 34 119 V182 Q34 194 22 194 H12 Q0 194 0 182 Z"/>
+    <path transform="translate(459 0)" d="M35 12 Q35 0 47 0 H57 Q69 0 69 12 V44 Q69 47 72 47 H103 Q115 47 115 59 V65 Q115 77 103 77 H72 Q69 77 69 80 V142 C69 157 75 163 89 163 H97 Q109 163 109 175 V182 Q109 194 97 194 H85 C51 194 35 177 35 143 V80 Q35 77 32 77 H12 Q0 77 0 65 V59 Q0 47 12 47 H32 Q35 47 35 44 Z"/>
+    <path transform="translate(599 0)" d="M75 45 C119 45 150 76 150 121 C150 165 119 196 75 196 C31 196 0 165 0 121 C0 76 31 45 75 45 Z M75 76 C51 76 34 94 34 121 C34 148 51 165 75 165 C99 165 116 148 116 121 C116 94 99 76 75 76 Z"/>
+    <path transform="translate(774 0)" d="M119 61 Q133 70 123 82 L118 88 Q111 98 101 89 C92 81 79 76 65 76 C47 76 38 82 38 91 C38 100 47 104 61 108 L81 113 C113 120 132 132 132 154 C132 180 105 196 67 196 C41 196 19 188 7 178 Q-6 170 4 157 L10 150 Q17 141 27 152 C39 161 51 166 67 166 C86 166 99 161 99 151 C99 142 90 137 74 133 L52 127 C21 119 5 108 5 88 C5 62 29 45 65 45 C89 45 107 51 119 61 Z"/>
+  </g>
+</svg>
